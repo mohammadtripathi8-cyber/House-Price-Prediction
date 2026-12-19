@@ -6,7 +6,8 @@ base_dir = Path(__file__).resolve().parent.parent
 model_path = base_dir / "src" / "gbr.pkl"
 test_path = base_dir / "data_set" / "test.csv"
 
-model = pickle.load(model_path)
+with open(model_path, "rb") as f:
+	model = pickle.load(f)
 test_df = pd.read_csv(test_path)
 
 # Drop Id if present and matches training feature schema
